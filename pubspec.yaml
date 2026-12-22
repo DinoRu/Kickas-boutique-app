@@ -1,0 +1,49 @@
+name: gocab_mobile
+description: "Kickas — pièces auto en Côte d'Ivoire"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  bloc:
+  bloc_concurrency: ^0.3.1
+  cached_network_image: ^4.1.1
+  connectivity_plus: ^7.3.1
+  cupertino_ui: ^1.1.8
+  dio: ^5.11.1
+  equatable: ^2.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  flutter_localizations:
+    sdk: flutter
+  flutter_native_contact_picker: ^0.0.13
+  flutter_secure_storage: ^11.2.0
+  flutter_svg: ^2.5.1
+  geolocator: ^14.2.0
+  get_it: ^9.3.0
+  go_router: ^18.1.5
+  google_fonts: ^9.0.0
+  image_picker: ^1.2.4
+  intl: ^0.20.3
+  material_ui: ^1.13.0
+  package_info_plus: ^10.2.2
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  video_player: ^2.14.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  bloc_test: ^10.0.1
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brands/
+    - assets/payments/

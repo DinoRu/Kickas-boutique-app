@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "prod",
+  "API_BASE_URL": "https://api.example.com/api/v1",
+  "SITE_URL": "https://www.example.com",
+  "SUPPORT_PHONE": "+2250798433927"
+}
