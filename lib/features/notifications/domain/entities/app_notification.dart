@@ -3,11 +3,15 @@ import 'package:equatable/equatable.dart';
 enum NotificationKind {
   message,
   orderStatus,
-  payment;
+  payment,
+  restock,
+  priceDrop;
 
   static NotificationKind parse(String? v) => switch (v) {
     'message' => message,
     'payment' => payment,
+    'restock' => restock,
+    'price_drop' => priceDrop,
     _ => orderStatus,
   };
 }

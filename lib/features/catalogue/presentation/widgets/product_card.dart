@@ -6,6 +6,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../shared/widgets/app_network_image.dart';
 import '../../../../shared/widgets/badge_chip.dart';
+import '../../../watch/presentation/watch_buttons.dart';
 import '../../domain/entities/product.dart';
 
 class ProductCard extends StatelessWidget {
@@ -46,6 +47,7 @@ class ProductCard extends StatelessWidget {
                         background: AppColors.pro,
                       ),
                     ),
+                  Positioned(right: 6, bottom: 6, child: FavoriteButton(productId: p.id)),
                 ],
               ),
             ),

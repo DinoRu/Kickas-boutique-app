@@ -112,22 +112,15 @@ void main() {
 
     tearDown(() async => sl.reset());
 
-    testWidgets('a seller message offers every action', (tester) async {
+    testWidgets('a seller message offers the useful actions', (tester) async {
       await pump(tester, _conv);
       await tester.longPress(find.textContaining('Oui, Bosch à 6 500 F.'));
       await tester.pumpAndSettle();
-      for (final label in [
-        'Répondre',
-        'Envoyer sur WhatsApp',
-        'Copier',
-        'Transférer',
-        'Épingler',
-        'Marquer comme important',
-        'Signaler',
-        'Supprimer',
-      ]) {
+      for (final label in ['Répondre', 'Envoyer sur WhatsApp', 'Copier', 'Transférer', 'Signaler', 'Supprimer']) {
         expect(find.text(label), findsOneWidget, reason: label);
       }
+      expect(find.text('Épingler'), findsNothing);
+      expect(find.text('Marquer comme important'), findsNothing);
     });
 
     testWidgets('own message cannot be reported, and can be deleted for everyone', (tester) async {

@@ -45,7 +45,8 @@ class _NotificationsView extends StatelessWidget {
             LoadStatus.success when state.items.isEmpty => const EmptyView(
               icon: Icons.notifications_none,
               title: 'Aucune notification',
-              message: 'Suivi de commande, paiement et réponses du vendeur s\'afficheront ici.',
+              message:
+                  'Suivi de commande, réponses du vendeur, retours en stock et baisses de prix s\'afficheront ici.',
             ),
             LoadStatus.initial || LoadStatus.loading when state.items.isEmpty => const LoadingView(),
             _ => RefreshIndicator(
@@ -99,6 +100,8 @@ class _NotificationTile extends StatelessWidget {
     final (icon, color, bg) = switch (n.kind) {
       NotificationKind.message => (Icons.chat_bubble_outline, AppColors.inkSoft, AppColors.proSoft),
       NotificationKind.payment => (Icons.check_circle_outline, AppColors.green, AppColors.greenSoft),
+      NotificationKind.restock => (Icons.inventory_2_outlined, AppColors.green, AppColors.greenSoft),
+      NotificationKind.priceDrop => (Icons.sell_outlined, AppColors.orangeDark, AppColors.orangeSoft),
       NotificationKind.orderStatus => (Icons.local_shipping_outlined, AppColors.orangeDark, AppColors.orangeSoft),
     };
     return Material(

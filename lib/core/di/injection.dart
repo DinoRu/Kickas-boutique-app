@@ -37,10 +37,14 @@ import '../../features/statuses/domain/repositories/statuses_repository.dart';
 import '../../features/videos/data/datasources/videos_remote_data_source.dart';
 import '../../features/videos/data/repositories/videos_repository_impl.dart';
 import '../../features/videos/domain/repositories/videos_repository.dart';
+import '../../features/watch/data/watch_repository_impl.dart';
+import '../../features/watch/domain/watch_repository.dart';
 import '../media/video_autoplay.dart';
 import '../network/api_client.dart';
 import '../network/dio_factory.dart';
 import '../network/session_events.dart';
+import '../push/push_messaging.dart';
+import '../push/push_registrar.dart';
 import '../storage/token_storage.dart';
 import '../../shared/device/contact_picker.dart';
 import '../../shared/device/vin_photo_reader.dart';
@@ -61,12 +65,14 @@ Future<void> configureDependencies({
     ..registerLazySingleton<TokenStorage>(() => tokenStorage ?? SecureTokenStorage())
     ..registerLazySingleton(SessionEvents.new)
     ..registerLazySingleton(() => DioFactory.create(storage: sl(), onSessionExpired: sl<SessionEvents>().notifyExpired))
-    ..registerLazySingleton(() => ApiClient(sl()));
+    ..registerLazySingleton(() => ApiClient(sl()))
+    ..registerLazySingleton<PushMessaging>(FirebasePushMessaging.new)
+    ..registerLazySingleton(() => PushRegistrar(sl(), sl()));
 
   // ---- Fonctionnalités : une ligne par source de données et par dépôt ----
   _feature<AuthRepository, AuthRemoteDataSource>(
     () => AuthRemoteDataSource(sl()),
-    () => AuthRepositoryImpl(sl(), sl()),
+    () => AuthRepositoryImpl(sl(), sl(), beforeLogout: () => sl<PushRegistrar>().signingOut()),
   );
   _feature<CatalogueRepository, CatalogueRemoteDataSource>(
     () => CatalogueRemoteDataSource(sl()),
@@ -101,6 +107,8 @@ Future<void> configureDependencies({
     () => VideosRemoteDataSource(sl()),
     () => VideosRepositoryImpl(sl(), sl()),
   );
+
+  sl.registerLazySingleton<WatchRepository>(() => WatchRepositoryImpl(sl()));
 
   // ---- Services de l'appareil ----
   sl

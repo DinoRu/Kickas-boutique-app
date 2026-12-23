@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../app/router/routes.dart';
 import '../../../../../app/theme/app_colors.dart';
+import '../../../../../core/config/features.dart';
 import '../../../../../core/di/injection.dart';
 import '../../../../../shared/widgets/state_views.dart';
 import '../../../../location/presentation/bloc/location_cubit.dart';
@@ -27,7 +28,7 @@ class HomePage extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => HomeCubit(sl(), sl(), sl())..load()),
-        BlocProvider(create: (_) => VideoFeedCubit(sl())..load()),
+        if (Features.videos) BlocProvider(create: (_) => VideoFeedCubit(sl())..load()),
       ],
       child: const _HomeView(),
     );
@@ -96,8 +97,8 @@ class _HomeView extends StatelessWidget {
               await Future.wait([
                 cubit.load(refresh: true),
                 context.read<LocationCubit>().load(),
-                context.read<StatusesCubit>().load(),
-                context.read<VideoFeedCubit>().load(),
+                if (Features.statuses) context.read<StatusesCubit>().load(),
+                if (Features.videos) context.read<VideoFeedCubit>().load(),
               ]);
             },
             child: NotificationListener<ScrollNotification>(
@@ -122,7 +123,7 @@ class _HomeView extends StatelessWidget {
                   else if (!state.status.isSuccess && state.feed.isEmpty)
                     const SliverFillRemaining(hasScrollBody: false, child: LoadingView())
                   else ...[
-                    const SliverToBoxAdapter(child: StatusStrip()),
+                    if (Features.statuses) const SliverToBoxAdapter(child: StatusStrip()),
                     SliverToBoxAdapter(
                       child: VehicleCard(
                         vehicle: state.vehicle,
@@ -153,7 +154,7 @@ class _HomeView extends StatelessWidget {
                         ),
                       ),
                     ],
-                    const SliverToBoxAdapter(child: VideoStrip()),
+                    if (Features.videos) const SliverToBoxAdapter(child: VideoStrip()),
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.only(top: 20),

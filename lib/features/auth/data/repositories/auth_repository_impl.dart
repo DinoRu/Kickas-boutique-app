@@ -6,10 +6,13 @@ import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_remote_data_source.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._remote, this._tokens);
+  AuthRepositoryImpl(this._remote, this._tokens, {this.beforeLogout});
 
   final AuthRemoteDataSource _remote;
   final TokenStorage _tokens;
+
+  /// Dernier appel fait avec la session du compte (téléphone retiré des notifications).
+  final Future<void> Function()? beforeLogout;
 
   @override
   Future<AppUser?> restoreSession() async {
@@ -56,6 +59,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> logout() async {
     final tokens = await _tokens.read();
+    if (tokens != null) await beforeLogout?.call();
     await _tokens.clear();
     if (tokens != null) {
       try {

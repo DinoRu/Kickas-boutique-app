@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/config/features.dart';
 import '../../features/catalogue/presentation/vin/pages/vin_search_page.dart';
 import '../../features/account/presentation/pages/account_page.dart';
 import '../../features/account/presentation/pages/addresses_page.dart';
@@ -34,6 +35,7 @@ import '../../features/statuses/presentation/pages/status_viewer_page.dart';
 import '../../features/videos/presentation/pages/video_feed_page.dart';
 import '../shell/app_shell.dart';
 import '../shell/splash_page.dart';
+import '../../features/watch/presentation/favorites_page.dart';
 import 'routes.dart';
 import 'stream_listenable.dart';
 
@@ -46,6 +48,9 @@ import 'stream_listenable.dart';
 /// - Premier lancement sans session : présentation ([OnboardingPage]) avant la boutique.
 GoRouter createRouter(AuthBloc auth, {required OnboardingStore onboarding, String initialLocation = Routes.home}) {
   final rootKey = GlobalKey<NavigatorState>();
+  // Vidéos et statuts masqués : un lien partagé avant ouvre l'accueil.
+  String? videosClosed(BuildContext _, GoRouterState _) => Features.videos ? null : Routes.home;
+  String? statusesClosed(BuildContext _, GoRouterState _) => Features.statuses ? null : Routes.home;
   const publicPaths = {Routes.login, Routes.register, Routes.onboarding};
 
   return GoRouter(
@@ -227,6 +232,7 @@ GoRouter createRouter(AuthBloc auth, {required OnboardingStore onboarding, Strin
       ),
       GoRoute(
         path: '/boutique/statuts/:id',
+        redirect: statusesClosed,
         parentNavigatorKey: rootKey,
         pageBuilder: (_, state) => CustomTransitionPage(
           key: state.pageKey,
@@ -236,13 +242,20 @@ GoRouter createRouter(AuthBloc auth, {required OnboardingStore onboarding, Strin
           child: StatusViewerPage(statusId: state.pathParameters['id']!),
         ),
       ),
-      GoRoute(path: Routes.videos, parentNavigatorKey: rootKey, builder: (_, _) => const VideoFeedPage()),
+      GoRoute(
+        path: Routes.videos,
+        parentNavigatorKey: rootKey,
+        redirect: videosClosed,
+        builder: (_, _) => const VideoFeedPage(),
+      ),
       GoRoute(
         path: '${Routes.videos}/:id',
         parentNavigatorKey: rootKey,
+        redirect: videosClosed,
         builder: (_, state) => VideoFeedPage(firstId: state.pathParameters['id']),
       ),
       GoRoute(path: Routes.notifications, parentNavigatorKey: rootKey, builder: (_, _) => const NotificationsPage()),
+      GoRoute(path: Routes.favorites, parentNavigatorKey: rootKey, builder: (_, _) => const FavoritesPage()),
       GoRoute(
         path: Routes.orders,
         parentNavigatorKey: rootKey,

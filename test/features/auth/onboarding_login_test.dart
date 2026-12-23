@@ -201,6 +201,13 @@ void _screens() {
       expect(store.seen, isTrue);
     });
 
+    for (final link in ['/boutique/videos/v1', '/boutique/statuts/s1']) {
+      testWidgets('a shared link to a hidden feature opens the shop: $link', (tester) async {
+        await pumpApp(tester, seen: true, at: link);
+        expect(location(), '/boutique');
+      });
+    }
+
     testWidgets('« Passer » jumps to the last screen; « Déjà client » signs in from any screen', (tester) async {
       await pumpApp(tester);
       await tester.tap(find.text('Passer'));

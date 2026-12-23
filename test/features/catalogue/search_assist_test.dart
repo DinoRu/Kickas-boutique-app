@@ -137,7 +137,7 @@ void main() {
           ),
         ],
       );
-      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      await tester.pumpWidget(withWatch(MaterialApp.router(routerConfig: router)));
       await tester.pumpAndSettle();
     }
 

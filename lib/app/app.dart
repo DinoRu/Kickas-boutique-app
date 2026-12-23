@@ -4,6 +4,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalization
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:go_router/go_router.dart';
 
+import '../core/config/features.dart';
 import '../core/di/injection.dart';
 import '../features/auth/presentation/bloc/auth_bloc.dart';
 import '../features/cart/presentation/bloc/cart_bloc.dart';
@@ -12,7 +13,9 @@ import '../features/messaging/presentation/bloc/unread_cubit.dart';
 import '../features/notifications/domain/entities/app_notification.dart';
 import '../features/notifications/presentation/bloc/notification_badge_cubit.dart';
 import '../features/statuses/presentation/bloc/statuses_cubit.dart';
+import '../features/watch/presentation/watch_cubit.dart';
 import '../core/media/video_autoplay.dart';
+import '../core/push/push_registrar.dart';
 import 'live_updates.dart';
 import 'router/routes.dart';
 import 'theme/app_colors.dart';
@@ -35,6 +38,7 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
   late final NotificationBadgeCubit _notifications = NotificationBadgeCubit(sl());
   late final LocationCubit _location = LocationCubit(sl(), sl(), sl());
   late final StatusesCubit _statuses = StatusesCubit(sl());
+  late final WatchCubit _watch = WatchCubit(sl());
   late final GoRouter _router = createRouter(_auth, onboarding: sl());
   final _messenger = GlobalKey<ScaffoldMessengerState>();
   final ThemeData _light = AppTheme.light();
@@ -106,7 +110,7 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
             TextButton(
               onPressed: () {
                 messenger.hideCurrentMaterialBanner();
-                Routes.isTab(route) ? _router.go(route) : _router.push(route);
+                _open(route);
               },
               child: const Text(
                 'Voir',
@@ -120,9 +124,14 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
     Future.delayed(const Duration(seconds: 8), () => _messenger.currentState?.hideCurrentMaterialBanner());
   }
 
+  void _open(String route) => Routes.isTab(route) ? _router.go(route) : _router.push(route);
+
   @override
   void initState() {
     super.initState();
+    sl<PushRegistrar>()
+      ..onOpen = _open
+      ..onReceived = _live.tick;
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -135,7 +144,8 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
     }
     if (state == AppLifecycleState.resumed && _auth.state.status == AuthStatus.authenticated) {
       _cart.add(const CartLoaded());
-      _statuses.load();
+      if (Features.statuses) _statuses.load();
+      _watch.load(); // une alerte « Prévenez-moi » a pu partir entre-temps
       _live.start();
     } else if (state == AppLifecycleState.paused) {
       _live.stop();
@@ -146,6 +156,7 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _live.stop();
+    sl<PushRegistrar>().dispose();
     _router.dispose();
     _auth.close();
     _cart.close();
@@ -153,6 +164,7 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
     _notifications.close();
     _location.close();
     _statuses.close();
+    _watch.close();
     super.dispose();
   }
 
@@ -166,6 +178,7 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
         BlocProvider.value(value: _notifications),
         BlocProvider.value(value: _location),
         BlocProvider.value(value: _statuses),
+        BlocProvider.value(value: _watch),
         BlocProvider.value(value: sl<ThemeController>()),
         BlocProvider.value(value: sl<VideoAutoplayController>()),
       ],
@@ -175,8 +188,10 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
           if (state.status == AuthStatus.authenticated) {
             _cart.add(const CartLoaded());
             _live.start();
+            _watch.load();
+            sl<PushRegistrar>().signedIn();
             _location.load();
-            _statuses.load();
+            if (Features.statuses) _statuses.load();
           } else if (state.status == AuthStatus.unauthenticated) {
             _live.stop();
             _messenger.currentState?.hideCurrentMaterialBanner();
@@ -185,10 +200,11 @@ class _KickasAppState extends State<KickasApp> with WidgetsBindingObserver {
             _notifications.reset();
             _location.reset();
             _statuses.reset();
+            _watch.reset();
             // La boutique reste ouverte au visiteur, avec le panier gardé sur le téléphone.
             _cart.add(const CartLoaded());
             _location.load(guest: true);
-            _statuses.load();
+            if (Features.statuses) _statuses.load();
             if (_wasSignedIn) _router.go(Routes.home);
             if (state.message != null) _showSessionMessage(state.message!);
           }

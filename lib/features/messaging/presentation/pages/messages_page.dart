@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/config/features.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../shared/support/support_links.dart';
 import '../../../../shared/widgets/state_views.dart';
@@ -274,16 +275,18 @@ class _MessagesViewState extends State<_MessagesView> {
                       if (text.isNotEmpty) tile(_Action.copy, Icons.copy_rounded, 'Copier'),
                       if (text.isNotEmpty && m.kind != MessageKind.offer && m.kind != MessageKind.invoice)
                         tile(_Action.forward, Icons.shortcut_rounded, 'Transférer'),
-                      tile(
-                        _Action.pin,
-                        m.pinned ? Icons.push_pin : Icons.push_pin_outlined,
-                        m.pinned ? 'Désépingler' : 'Épingler',
-                      ),
-                      tile(
-                        _Action.star,
-                        m.starred ? Icons.star_rounded : Icons.star_outline_rounded,
-                        m.starred ? 'Retirer des importants' : 'Marquer comme important',
-                      ),
+                      if (Features.messageMarks || m.pinned)
+                        tile(
+                          _Action.pin,
+                          m.pinned ? Icons.push_pin : Icons.push_pin_outlined,
+                          m.pinned ? 'Désépingler' : 'Épingler',
+                        ),
+                      if (Features.messageMarks || m.starred)
+                        tile(
+                          _Action.star,
+                          m.starred ? Icons.star_rounded : Icons.star_outline_rounded,
+                          m.starred ? 'Retirer des importants' : 'Marquer comme important',
+                        ),
                       if (!m.fromClient)
                         tile(
                           _Action.report,

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/router/routes.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/push/push_registrar.dart';
 import '../../../../core/bloc/load_status.dart';
 import '../../../../core/config/env.dart';
 import '../../../../core/di/injection.dart';
@@ -121,6 +122,8 @@ class _CheckoutViewState extends State<_CheckoutView> {
                 : 'Commande ${placed.orderNumber} enregistrée : vous paierez au retrait',
           );
           context.go(payNow ? '${Routes.order(placed.id)}?payer=1' : Routes.order(placed.id));
+          // Commande passée : le bon moment pour proposer d'en suivre l'avancement.
+          sl<PushRegistrar>().askAndRegister();
         }
       },
       builder: (context, state) {

@@ -4,6 +4,8 @@ import 'package:gocab_mobile/features/catalogue/domain/entities/product.dart';
 import 'package:gocab_mobile/features/catalogue/presentation/product/widgets/detail_sections.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../helpers/mocks.dart';
+
 void main() {
   const out = Product(id: 'p1', reference: 'R1', designation: 'Alternateur', priceTtc: 212400, orderable: true);
   const noPrice = Product(id: 'p2', reference: 'R2', designation: 'Démarreur');
@@ -33,17 +35,19 @@ void main() {
   testWidgets('the pre-order notice gives the delay and opens the urgent chat', (tester) async {
     var urgent = 0;
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: PreorderNotice(
-            product: const Product(
-              id: 'p1',
-              reference: 'R1',
-              designation: 'Alternateur',
-              orderable: true,
-              deliveryDays: 15,
+      withWatch(
+        MaterialApp(
+          home: Scaffold(
+            body: PreorderNotice(
+              product: const Product(
+                id: 'p1',
+                reference: 'R1',
+                designation: 'Alternateur',
+                orderable: true,
+                deliveryDays: 15,
+              ),
+              onUrgent: () => urgent++,
             ),
-            onUrgent: () => urgent++,
           ),
         ),
       ),

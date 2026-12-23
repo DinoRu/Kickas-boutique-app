@@ -26,6 +26,7 @@ abstract final class Routes {
   static const orders = '/boutique/commandes';
   static const checkout = '/boutique/panier/validation';
   static const notifications = '/boutique/notifications';
+  static const favorites = '/boutique/favoris';
   static const catalogue = '/boutique/catalogue';
 
   /// Recherche par VIN (n° de châssis) : marque, année, modèle, puis pièces compatibles.

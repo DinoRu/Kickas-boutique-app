@@ -269,20 +269,22 @@ void main() {
       final badge = NotificationBadgeCubit(notifications);
       await badge.refresh();
       await tester.pumpWidget(
-        MultiBlocProvider(
-          providers: [
-            BlocProvider.value(value: auth),
-            BlocProvider.value(value: badge),
-            BlocProvider(create: (_) => UnreadCubit(MockMessagingRepository())),
-            BlocProvider(create: (_) => ThemeController.memory()),
-            BlocProvider(create: (_) => VideoAutoplayController.memory()),
-          ],
-          child: MaterialApp(
-            builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
-              child: child!,
+        withWatch(
+          MultiBlocProvider(
+            providers: [
+              BlocProvider.value(value: auth),
+              BlocProvider.value(value: badge),
+              BlocProvider(create: (_) => UnreadCubit(MockMessagingRepository())),
+              BlocProvider(create: (_) => ThemeController.memory()),
+              BlocProvider(create: (_) => VideoAutoplayController.memory()),
+            ],
+            child: MaterialApp(
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+                child: child!,
+              ),
+              home: page,
             ),
-            home: page,
           ),
         ),
       );
@@ -328,11 +330,8 @@ void main() {
     testWidgets('settings hold security, legal pages and sign-out with confirmation', (tester) async {
       await pump(tester, const SettingsPage());
       expect(find.text('Identifiant : awa'), findsOneWidget);
-      await tester.dragUntilVisible(find.text('En Wi-Fi seulement'), find.byType(ListView), const Offset(0, -200));
-      await tester.tap(find.text('En Wi-Fi seulement'));
-      await tester.pump();
-      expect(find.byIcon(Icons.radio_button_checked_rounded), findsOneWidget);
-      await tester.dragUntilVisible(find.text('Français'), find.byType(ListView), const Offset(0, -200));
+      // Sans statuts ni vidéos affichés, ce réglage ne sert à rien.
+      expect(find.text('Lecture des vidéos', skipOffstage: false), findsNothing);
       await tester.dragUntilVisible(find.text('1.0.0 (7)'), find.byType(ListView), const Offset(0, -200));
       expect(find.text('Politique de confidentialité'), findsOneWidget);
       await tester.dragUntilVisible(find.text('Supprimer mon compte'), find.byType(ListView), const Offset(0, -200));

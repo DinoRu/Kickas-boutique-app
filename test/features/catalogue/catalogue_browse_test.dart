@@ -201,7 +201,7 @@ void main() {
         ),
       ],
     );
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(withWatch(MaterialApp.router(routerConfig: router)));
     await tester.pumpAndSettle();
 
     // Étape 1 : recherche, raccourci pièces universelles, liste des marques.
@@ -263,7 +263,7 @@ void main() {
         GoRoute(path: Routes.search, builder: (_, s) => Text('Recherche ${s.uri.queryParameters['q']}')),
       ],
     );
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(withWatch(MaterialApp.router(routerConfig: router)));
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('Toyota'), findsOneWidget);
     expect(find.bySemanticsLabel('BYD'), findsOneWidget);
@@ -325,12 +325,14 @@ void main() {
       ModelCataloguePage(brandId: 'toy', modelId: 'corolla'),
     ]) {
       await tester.pumpWidget(
-        MaterialApp(
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.3)),
-            child: child!,
+        withWatch(
+          MaterialApp(
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.3)),
+              child: child!,
+            ),
+            home: page,
           ),
-          home: page,
         ),
       );
       await tester.pumpAndSettle();

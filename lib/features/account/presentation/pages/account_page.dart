@@ -14,6 +14,7 @@ import '../../../../shared/widgets/state_views.dart';
 import '../../../messaging/presentation/bloc/unread_cubit.dart';
 import '../../../notifications/presentation/bloc/notification_badge_cubit.dart';
 import '../../../orders/domain/entities/order.dart';
+import '../../../watch/presentation/watch_cubit.dart';
 import '../../../orders/presentation/widgets/pickup_pass.dart';
 import '../../domain/entities/profile.dart';
 import '../bloc/account_cubit.dart';
@@ -53,6 +54,7 @@ class _AccountView extends StatelessWidget {
           if (profile == null) return const LoadingView();
           final unread = context.watch<UnreadCubit>().state;
           final notifications = context.watch<NotificationBadgeCubit>().state;
+          final favorites = context.watch<WatchCubit>().state.favorites.length;
           final s = profile.stats;
           final vehicle = state.defaultVehicle;
           final address = state.defaultAddress;
@@ -115,6 +117,13 @@ class _AccountView extends StatelessWidget {
                               onTap: () => context.push(Routes.orders),
                             ),
                             for (final o in state.pickups.take(3)) _PickupRow(order: o),
+                            PlainRow(
+                              title: 'Mes favoris',
+                              subtitle: favorites == 0
+                                  ? 'Soyez prévenu quand leur prix baisse'
+                                  : '$favorites pièce${favorites > 1 ? 's' : ''} suivie${favorites > 1 ? 's' : ''}',
+                              onTap: () => context.push(Routes.favorites),
+                            ),
                             PlainRow(
                               title: 'Messages',
                               subtitle: 'Vos échanges avec le vendeur',
@@ -212,44 +221,45 @@ class _Header extends StatelessWidget {
               ),
             ),
           ),
-          Flexible(
-            flex: 3,
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: Material(
-                color: approved ? AppColors.pro : AppColors.proSoft,
-                borderRadius: BorderRadius.circular(20),
-                child: InkWell(
+          if (approved)
+            Flexible(
+              flex: 3,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Material(
+                  color: approved ? AppColors.pro : AppColors.proSoft,
                   borderRadius: BorderRadius.circular(20),
-                  onTap: onPro,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (approved) ...[
-                          const Icon(Icons.verified, size: 14, color: Colors.white),
-                          const SizedBox(width: 4),
-                        ],
-                        Flexible(
-                          child: Text(
-                            approved ? 'Pro' : 'Devenir pro',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: approved ? Colors.white : AppColors.pro,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: onPro,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (approved) ...[
+                            const Icon(Icons.verified, size: 14, color: Colors.white),
+                            const SizedBox(width: 4),
+                          ],
+                          Flexible(
+                            child: Text(
+                              approved ? 'Pro' : 'Devenir pro',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: approved ? Colors.white : AppColors.pro,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
           IconButton(
             tooltip: 'Notifications',
             onPressed: onNotifications,

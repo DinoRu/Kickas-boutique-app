@@ -7,13 +7,14 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../app/router/routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/theme_controller.dart';
+import '../../../../core/config/features.dart';
 import '../../../../core/config/env.dart';
 import '../../../../core/media/video_autoplay.dart';
 import '../../../../shared/widgets/state_views.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../widgets/account_widgets.dart';
 
-/// Paramètres : notifications, sécurité, langue et devise, informations légales, déconnexion.
+/// Paramètres : notifications, sécurité, apparence, informations légales, déconnexion.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -57,7 +58,7 @@ class SettingsPage extends StatelessWidget {
             SoftCard(
               child: PlainRow(
                 title: 'Notifications',
-                subtitle: 'Commandes, paiements, messages',
+                subtitle: 'Commandes, messages, stock et prix',
                 divider: false,
                 onTap: () => context.push(Routes.notifications),
               ),
@@ -76,27 +77,10 @@ class SettingsPage extends StatelessWidget {
           ],
           const SoftCard(title: 'Apparence', padding: EdgeInsets.fromLTRB(12, 4, 12, 12), child: _ThemePicker()),
           const SizedBox(height: 10),
-          const SoftCard(title: 'Lecture des vidéos', child: _AutoplayPicker()),
-          const SizedBox(height: 10),
-          SoftCard(
-            title: 'Langue et devise',
-            child: Column(
-              children: [
-                PlainRow(
-                  title: 'Langue',
-                  value: 'Français',
-                  leading: Icon(Icons.language_rounded, color: AppColors.ink),
-                ),
-                PlainRow(
-                  title: 'Devise',
-                  value: 'FCFA',
-                  leading: Icon(Icons.payments_outlined, color: AppColors.ink),
-                  divider: false,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
+          if (Features.statuses || Features.videos) ...[
+            const SoftCard(title: 'Lecture des vidéos', child: _AutoplayPicker()),
+            const SizedBox(height: 10),
+          ],
           SoftCard(
             title: 'Informations',
             child: Column(

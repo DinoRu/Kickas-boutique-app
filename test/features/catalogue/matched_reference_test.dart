@@ -5,6 +5,8 @@ import 'package:gocab_mobile/features/catalogue/domain/entities/product.dart';
 import 'package:gocab_mobile/features/catalogue/presentation/widgets/product_card.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../helpers/mocks.dart';
+
 Map<String, dynamic> _json([Object? match]) => {
   'id': 'p1',
   'reference': 'KCK-FG-001',
@@ -16,18 +18,20 @@ Map<String, dynamic> _json([Object? match]) => {
 };
 
 Future<void> _pump(WidgetTester tester, Product p) => tester.pumpWidget(
-  MaterialApp.router(
-    routerConfig: GoRouter(
-      routes: [
-        GoRoute(
-          path: '/',
-          builder: (_, _) => Scaffold(
-            body: Center(
-              child: SizedBox(width: 180, height: 300, child: ProductCard(product: p)),
+  withWatch(
+    MaterialApp.router(
+      routerConfig: GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => Scaffold(
+              body: Center(
+                child: SizedBox(width: 180, height: 300, child: ProductCard(product: p)),
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   ),
 );

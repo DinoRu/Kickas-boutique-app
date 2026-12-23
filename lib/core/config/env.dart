@@ -12,6 +12,15 @@ abstract final class Env {
   /// Service client : appel et WhatsApp (format international, sans espaces).
   static const supportPhone = String.fromEnvironment('SUPPORT_PHONE', defaultValue: '+2250798433927');
 
+  /// Projet Firebase des notifications push (console Firebase → Paramètres du projet).
+  /// Identifiants publics de l'application ; vides, l'application marche sans push.
+  static const firebaseProjectId = String.fromEnvironment('FIREBASE_PROJECT_ID');
+  static const firebaseSenderId = String.fromEnvironment('FIREBASE_SENDER_ID');
+  static const firebaseIosAppId = String.fromEnvironment('FIREBASE_IOS_APP_ID');
+  static const firebaseIosApiKey = String.fromEnvironment('FIREBASE_IOS_API_KEY');
+  static const firebaseAndroidAppId = String.fromEnvironment('FIREBASE_ANDROID_APP_ID');
+  static const firebaseAndroidApiKey = String.fromEnvironment('FIREBASE_ANDROID_API_KEY');
+
   /// Pages légales du site (exigées par l'App Store et Google Play).
   static String get privacyUrl => '$siteUrl/confidentialite';
   static String get termsUrl => '$siteUrl/conditions';

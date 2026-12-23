@@ -98,10 +98,12 @@ void main() {
     final cartRepo = MockCartRepository();
     when(cartRepo.fetch).thenAnswer((_) async => const Cart());
     await tester.pumpWidget(
-      BlocProvider(
-        create: (_) => CartBloc(cartRepo),
-        child: const MaterialApp(
-          home: ProductPage(productId: 'p1', preview: product),
+      withWatch(
+        BlocProvider(
+          create: (_) => CartBloc(cartRepo),
+          child: const MaterialApp(
+            home: ProductPage(productId: 'p1', preview: product),
+          ),
         ),
       ),
     );

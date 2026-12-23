@@ -1,3 +1,4 @@
+import 'package:gocab_mobile/core/push/push_registrar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -56,6 +57,9 @@ void main() {
         .thenAnswer((_) async => const PlacedOrder(id: 'o', orderNumber: 'CMD-1'));
     await sl.reset();
     sl.registerSingleton<CartRepository>(repo);
+    final push = MockPushMessaging();
+    when(push.start).thenAnswer((_) async => false);
+    sl.registerSingleton(PushRegistrar(push, MockApiClient()));
   });
 
   tearDown(sl.reset);

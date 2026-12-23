@@ -5,6 +5,7 @@ import '../../../../../app/theme/app_colors.dart';
 import '../../../../../core/utils/formatters.dart';
 import '../../../../../shared/widgets/badge_chip.dart';
 import '../../../../../shared/widgets/quantity_stepper.dart';
+import '../../../../watch/presentation/watch_buttons.dart';
 import '../../../domain/entities/compatibility.dart';
 import '../../../domain/entities/product.dart';
 import '../../../domain/entities/product_detail.dart';
@@ -858,7 +859,9 @@ class PreorderNotice extends StatelessWidget {
             style: const TextStyle(fontSize: 13, height: 1.35),
           ),
           const SizedBox(height: 10),
-          OutlinedButton.icon(
+          StockAlertButton(productId: product.id),
+          const SizedBox(height: 4),
+          TextButton.icon(
             onPressed: onUrgent,
             icon: const Icon(Icons.bolt_rounded, size: 18),
             label: const Text('Besoin urgent ? Discuter avec l\'équipe'),

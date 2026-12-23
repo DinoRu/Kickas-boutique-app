@@ -124,14 +124,16 @@ void main() {
     await badge.refresh();
 
     await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: auth),
-          BlocProvider.value(value: location),
-          BlocProvider.value(value: badge),
-          BlocProvider(create: (_) => StatusesCubit(statuses)..load()),
-        ],
-        child: const MaterialApp(home: HomePage()),
+      withWatch(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: auth),
+            BlocProvider.value(value: location),
+            BlocProvider.value(value: badge),
+            BlocProvider(create: (_) => StatusesCubit(statuses)..load()),
+          ],
+          child: const MaterialApp(home: HomePage()),
+        ),
       ),
     );
     await tester.pump();
@@ -149,19 +151,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('videos are offered on the home', (tester) async {
+  testWidgets('statuses and videos stay hidden on the home', (tester) async {
     await pump(tester);
-    await tester.scrollUntilVisible(find.text('Plaquettes qui crient'), 200, scrollable: find.byType(Scrollable).first);
-    expect(find.text('En vidéo'), findsOneWidget);
+    expect(find.text('Promo freinage', skipOffstage: false), findsNothing);
+    expect(find.text('En vidéo', skipOffstage: false), findsNothing);
+    verifyNever(() => sl<VideosRepository>().feed());
     expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-  });
-
-  testWidgets('statuses are shown as bubbles at the top', (tester) async {
-    await pump(tester);
-    expect(find.bySemanticsLabel('Statut : Promo freinage, vidéo'), findsOneWidget);
-    expect(tester.getTopLeft(find.text('Promo freinage')).dy, lessThan(tester.getTopLeft(find.text('Catégories')).dy));
-    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('the orange button of the search bar opens the filters, on the home tab', (tester) async {

@@ -1,6 +1,9 @@
 package ci.gocab225.gocab_mobile
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.net.Uri
+import android.os.Build
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.common.InputImage
@@ -14,6 +17,12 @@ import java.io.File
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Canal des notifications push ; même nom que FCM_ANDROID_CHANNEL_ID sur le serveur.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            getSystemService(NotificationManager::class.java).createNotificationChannel(
+                NotificationChannel("commandes", "Commandes et alertes", NotificationManager.IMPORTANCE_HIGH)
+            )
+        }
         // Lecture d'une photo de VIN avec ML Kit, sur le téléphone : lignes de texte et codes-barres.
         // Le VIN est cherché côté Dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kickas/vin_reader").setMethodCallHandler { call, result ->

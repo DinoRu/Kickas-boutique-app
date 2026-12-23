@@ -9,6 +9,7 @@ import '../../../../../app/router/routes.dart';
 import '../../../../../app/theme/app_colors.dart';
 import '../../../../../shared/widgets/app_network_image.dart';
 import '../../../../cart/presentation/bloc/cart_bloc.dart';
+import '../../../../watch/presentation/watch_buttons.dart';
 import 'photo_viewer_page.dart';
 
 /// Hauteur de la rangée d'onglets sous la barre repliée.
@@ -198,6 +199,8 @@ class _HeaderContentState extends State<_HeaderContent> {
                             },
                     ),
                   ),
+                  const SizedBox(width: 8),
+                  FavoriteButton(productId: widget.productId, size: 40, dark: true),
                   const SizedBox(width: 8),
                   const _CartButton(round: true),
                 ],
