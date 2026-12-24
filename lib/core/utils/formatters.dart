@@ -12,10 +12,10 @@ abstract final class Fmt {
     _ => null,
   };
 
-  /// `212 400 F` ; arrondi au franc (le XOF n'a pas de centimes).
+  /// `212 400 FCFA` ; arrondi au franc (le XOF n'a pas de centimes).
   static String price(num? amount) {
     if (amount == null) return '—';
-    return '${_money.format(amount.round()).replaceAll(' ', ' ')} F';
+    return '${_money.format(amount.round()).replaceAll(' ', ' ')} FCFA';
   }
 
   /// Les dates de l'API sont en UTC sans fuseau.

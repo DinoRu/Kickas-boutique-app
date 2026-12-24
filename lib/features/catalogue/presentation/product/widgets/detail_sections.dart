@@ -84,27 +84,29 @@ class PriceSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.end,
+            runSpacing: 4,
             children: [
-              Text(
-                Fmt.price(unitPriceTtc ?? p.priceTtc),
-                style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -0.5, height: 1),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  Fmt.price(unitPriceTtc ?? p.priceTtc),
+                  style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -0.5, height: 1),
+                ),
               ),
               Padding(
                 padding: EdgeInsets.only(left: 6, bottom: 2),
                 child: Text('/ pièce', style: TextStyle(fontSize: 15, color: AppColors.muted)),
               ),
-              if (tierApplied) ...[
-                const SizedBox(width: 8),
+              if (tierApplied)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 2),
+                  padding: const EdgeInsets.only(left: 8, bottom: 2),
                   child: Text(
                     Fmt.price(p.priceTtc),
                     style: TextStyle(fontSize: 15, color: AppColors.muted, decoration: TextDecoration.lineThrough),
                   ),
                 ),
-              ],
             ],
           ),
           const SizedBox(height: 10),

@@ -10,6 +10,7 @@ import '../../../../../core/utils/formatters.dart';
 import '../../../../../shared/support/support_links.dart';
 import '../../../../../shared/widgets/app_network_image.dart';
 import '../../../../../shared/widgets/brand_mark.dart';
+import '../../../../../shared/widgets/price_text.dart';
 import '../../../../../shared/widgets/soft_card.dart';
 import '../../../domain/entities/product_query.dart';
 import '../../browse/widgets/browse_widgets.dart' show RowThumb;
@@ -246,8 +247,9 @@ class SearchSuggestionsView extends StatelessWidget {
                         ? null
                         : Padding(
                             padding: const EdgeInsets.only(left: 8),
-                            child: Text(
+                            child: PriceText(
                               Fmt.price(s.products[i].priceTtc),
+                              maxShare: 0.3,
                               style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
                             ),
                           ),

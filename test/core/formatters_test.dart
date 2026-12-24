@@ -7,8 +7,8 @@ void main() {
   setUpAll(() => initializeDateFormatting('fr_FR'));
 
   test('price formats francs CFA without decimals', () {
-    expect(Fmt.price(212400), '212 400 F');
-    expect(Fmt.price(Fmt.parseAmount('180000.00')), '180 000 F');
+    expect(Fmt.price(212400), '212 400 FCFA');
+    expect(Fmt.price(Fmt.parseAmount('180000.00')), '180 000 FCFA');
     expect(Fmt.price(null), '—');
   });
 

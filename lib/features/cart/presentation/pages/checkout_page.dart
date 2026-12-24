@@ -12,6 +12,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../shared/support/support_links.dart';
 import '../../../../shared/widgets/app_network_image.dart';
+import '../../../../shared/widgets/price_text.dart';
 import '../../../../shared/widgets/state_views.dart';
 import '../../../account/presentation/pages/address_form_page.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
@@ -878,23 +879,32 @@ class _PlaceOrderBar extends StatelessWidget {
                                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                               ),
                             ),
-                            if (s.listTotal != null) ...[
-                              Text(
-                                Fmt.price(s.listTotal),
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  decoration: TextDecoration.lineThrough,
-                                  decorationColor: Colors.white70,
-                                  color: Colors.white70,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                            ],
-                            if (s.total != null)
-                              Text(
-                                Fmt.price(s.total),
-                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
-                              ),
+                            const SizedBox(width: 8),
+                            // Ancien total au-dessus du nouveau : le libellé du bouton garde sa place.
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                if (s.listTotal != null)
+                                  PriceText(
+                                    Fmt.price(s.listTotal),
+                                    maxShare: 0.36,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      height: 1.1,
+                                      decoration: TextDecoration.lineThrough,
+                                      decorationColor: Colors.white70,
+                                      color: Colors.white70,
+                                    ),
+                                  ),
+                                if (s.total != null)
+                                  PriceText(
+                                    Fmt.price(s.total),
+                                    maxShare: 0.36,
+                                    style: const TextStyle(fontSize: 18, height: 1.15, fontWeight: FontWeight.w900),
+                                  ),
+                              ],
+                            ),
                           ],
                         ),
                 ),

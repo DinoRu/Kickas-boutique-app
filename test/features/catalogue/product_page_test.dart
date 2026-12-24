@@ -165,7 +165,7 @@ void main() {
 
   testWidgets('price comes before the name; quick details open the full list', (tester) async {
     await pump(tester);
-    final price = tester.getTopLeft(find.text('17 700 F').first).dy;
+    final price = tester.getTopLeft(find.text('17 700 FCFA').first).dy;
     final name = tester.getTopLeft(find.text('Amortisseur avant droit Toyota Corolla').first).dy;
     expect(price, lessThan(name));
 

@@ -93,7 +93,7 @@ void main() {
   testWidgets('without payNow, the page waits for the « Payer » button', (tester) async {
     await pump(tester, _unpaid);
     verifyNever(() => repo.startPayment(any(), operator: any(named: 'operator')));
-    await tester.tap(find.text('Payer 24 000 F'));
+    await tester.tap(find.text('Payer 24 000 FCFA'));
     await tester.pumpAndSettle();
     expect(find.text('Payer avec Wave'), findsOneWidget);
   });
@@ -142,7 +142,7 @@ void main() {
     expect(find.text('Articles commandés (2)'), findsOneWidget);
     expect(find.byType(OrderItemTile), findsNWidgets(2));
     expect(find.text('× 2'), findsOneWidget);
-    expect(find.text('24 000 F'), findsOneWidget);
+    expect(find.text('24 000 FCFA'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Articles (3)'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('Articles (3)'), findsOneWidget);
     expect(tester.takeException(), isNull);

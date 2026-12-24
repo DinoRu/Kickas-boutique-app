@@ -98,7 +98,7 @@ void main() {
 
   testWidgets('shows the checked items only, and needs the terms before ordering', (tester) async {
     await pump(tester, deselected: {'a'});
-    expect(find.text('2 articles · 13 000 F'), findsOneWidget);
+    expect(find.text('2 articles · 13 000 FCFA'), findsOneWidget);
     expect(find.text('Cocody, Abidjan'), findsOneWidget);
     expect(find.text('Acceptez les conditions de vente pour commander.'), findsOneWidget);
 

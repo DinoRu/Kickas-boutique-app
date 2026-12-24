@@ -88,11 +88,14 @@ class ProductCard extends StatelessWidget {
                         style: TextStyle(fontSize: 11, color: AppColors.muted),
                       ),
                     const Spacer(),
-                    Text(
-                      Fmt.price(p.priceTtc),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        Fmt.price(p.priceTtc),
+                        maxLines: 1,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                      ),
                     ),
                     Text(
                       p.stockLabel,

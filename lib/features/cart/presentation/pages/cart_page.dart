@@ -14,6 +14,7 @@ import '../../../../core/config/env.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../shared/widgets/app_network_image.dart';
+import '../../../../shared/widgets/price_text.dart';
 import '../../../../shared/widgets/state_views.dart';
 import '../../domain/entities/cart.dart';
 import '../../domain/entities/checkout.dart';
@@ -731,7 +732,7 @@ class _CheckoutBar extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 12),
-                            Text(
+                            PriceText(
                               Fmt.price(state.selectedTotal),
                               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
                             ),

@@ -8,6 +8,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../core/bloc/load_status.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../shared/widgets/price_text.dart';
 import '../../../../shared/widgets/state_views.dart';
 import '../../domain/entities/order.dart';
 import '../bloc/orders_list_bloc.dart';
@@ -299,7 +300,7 @@ class OrderCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(
+                  PriceText(
                     Fmt.price(o.totalTtc),
                     style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink),
                   ),
