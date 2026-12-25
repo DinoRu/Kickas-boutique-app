@@ -358,16 +358,18 @@ void _screens() {
       );
     });
 
-    testWidgets('known number: code by WhatsApp, typed, and the session opens', (tester) async {
-      when(() => repo.requestOtp(phone: '0758123456', channel: OtpChannel.whatsapp)).thenAnswer((_) async => challenge);
+    testWidgets('known number: code by SMS, typed, and the session opens', (tester) async {
+      when(() => repo.requestOtp(phone: '0758123456', channel: OtpChannel.sms)).thenAnswer((_) async => challenge);
       when(() => repo.verifyOtp(phone: '+2250758123456', code: '482013'))
           .thenAnswer((_) => Completer<OtpOutcome>().future);
       await pumpApp(tester, at: '/login', seen: true);
       await tester.enterText(find.byType(TextField), '07 58 12 34 56');
-      await tester.tap(find.text('WhatsApp'));
+      expect(find.text('Vous recevrez un code par SMS.'), findsOneWidget);
+      expect(find.text('WhatsApp'), findsNothing); // Orange n'envoie que des SMS
       await tester.tap(find.text('Recevoir le code'));
       await tester.pumpAndSettle();
       expect(find.text('Entrez le code reçu'), findsOneWidget);
+      expect(find.textContaining('par WhatsApp'), findsNothing);
       expect(find.textContaining('07 58 12 34 56'), findsWidgets);
       expect(find.text('Mode test : code 482013'), findsOneWidget);
       await tester.enterText(find.byType(TextField), '482013');

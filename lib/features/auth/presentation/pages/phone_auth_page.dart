@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/router/routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/config/env.dart';
+import '../../../../core/config/features.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../shared/support/support_links.dart';
 import '../../../../shared/widgets/brand_backdrop.dart';
@@ -17,7 +18,7 @@ import '../cubit/phone_auth_cubit.dart';
 import '../widgets/phone_auth_widgets.dart';
 
 /// Connexion et inscription : un seul écran, en trois étapes.
-/// Numéro → code reçu par SMS ou WhatsApp → (numéro nouveau) nom et profil.
+/// Numéro → code reçu par SMS (ou WhatsApp, [Features.whatsAppCode]) → (numéro nouveau) nom et profil.
 ///
 /// En-tête sur le fond sombre de la marque (même univers que la présentation) ; le formulaire
 /// est sur une feuille blanche, et l'action principale reste en bas, au-dessus du clavier.
@@ -479,31 +480,34 @@ class _PhoneStep extends StatelessWidget {
           enabled: !state.busy,
         ),
         const SizedBox(height: 22),
-        const _FieldLabel('Recevoir le code par'),
-        Row(
-          children: [
-            Expanded(
-              child: ChoiceTile(
-                icon: Icons.sms_outlined,
-                label: 'SMS',
-                hint: 'Sur ce téléphone',
-                selected: state.channel == OtpChannel.sms,
-                onTap: state.busy ? null : () => cubit.setChannel(OtpChannel.sms),
+        if (Features.whatsAppCode) ...[
+          const _FieldLabel('Recevoir le code par'),
+          Row(
+            children: [
+              Expanded(
+                child: ChoiceTile(
+                  icon: Icons.sms_outlined,
+                  label: 'SMS',
+                  hint: 'Sur ce téléphone',
+                  selected: state.channel == OtpChannel.sms,
+                  onTap: state.busy ? null : () => cubit.setChannel(OtpChannel.sms),
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: ChoiceTile(
-                icon: Icons.chat_outlined,
-                label: 'WhatsApp',
-                hint: 'Message WhatsApp',
-                accent: _whatsAppGreen,
-                selected: state.channel == OtpChannel.whatsapp,
-                onTap: state.busy ? null : () => cubit.setChannel(OtpChannel.whatsapp),
+              const SizedBox(width: 10),
+              Expanded(
+                child: ChoiceTile(
+                  icon: Icons.chat_outlined,
+                  label: 'WhatsApp',
+                  hint: 'Message WhatsApp',
+                  accent: _whatsAppGreen,
+                  selected: state.channel == OtpChannel.whatsapp,
+                  onTap: state.busy ? null : () => cubit.setChannel(OtpChannel.whatsapp),
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ] else
+          Text('Vous recevrez un code par SMS.', style: TextStyle(fontSize: 14, color: AppColors.muted)),
         const SizedBox(height: 24),
         const _TrustRow(),
       ],
@@ -659,17 +663,19 @@ class _CodeStep extends StatelessWidget {
           ),
         ),
         ResendCountdown(resendAt: state.resendAt, onResend: () => cubit.resend()),
-        const SizedBox(height: 18),
-        _AltChannel(
-          channel: other,
-          onTap: () {
-            if (cubit.canResend) {
-              cubit.resend(channel: other);
-            } else {
-              showAppSnack(context, 'Patientez la fin du décompte pour recevoir un nouveau code.');
-            }
-          },
-        ),
+        if (Features.whatsAppCode) ...[
+          const SizedBox(height: 18),
+          _AltChannel(
+            channel: other,
+            onTap: () {
+              if (cubit.canResend) {
+                cubit.resend(channel: other);
+              } else {
+                showAppSnack(context, 'Patientez la fin du décompte pour recevoir un nouveau code.');
+              }
+            },
+          ),
+        ],
       ],
     );
   }
